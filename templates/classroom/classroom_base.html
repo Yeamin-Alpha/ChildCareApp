@@ -1,0 +1,19 @@
+{% extends 'ChildCareApp/base.html' %}
+{% load guardian_tags %}
+
+{% block body-class %}classroom{% endblock %}
+
+{% block sidebar-title %}
+	<a href="/childcare/{{ childcare.pk }}/classroom/{{ classroom.pk }}">Classroom dashboard</a>
+{% endblock %}
+
+{% block breadcrumb %}
+    <li>{{ classroom }}</li>
+{% endblock %}
+
+{% block sidebar %}
+    <li><a href="/childcare/{{ childcare.pk }}/classroom/{{ classroom.pk }}/children/">Children</a></li>
+    <li><a href="/childcare/{{ childcare.pk }}/classroom/{{ classroom.pk }}/attendance/">Attendance</a></li>
+    <li><a href="/childcare/{{ childcare.pk }}/classroom/{{ classroom.pk }}/diary/">Daily diary</a></li>
+    <li><a href="#">Plans</a></li>
+{% endblock %}

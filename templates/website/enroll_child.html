@@ -1,0 +1,12 @@
+{% extends theme_path %}
+
+{% block title %}Enroll your child{% endblock title %}
+
+{% block content %}
+    <h1>Enroll your child</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value="Enroll">
+    </form>
+{% endblock content %}

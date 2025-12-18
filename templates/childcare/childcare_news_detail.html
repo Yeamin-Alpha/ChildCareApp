@@ -1,0 +1,17 @@
+{% extends 'childcare/childcare_base.html' %}
+
+{% block title %}{{ news }}{% endblock title %}
+
+{% block breadcrumb %}
+    <li><a href="/childcare/{{ childcare.pk }}">{{ childcare }}</a></li>
+    <li><a href="/childcare/{{ childcare.pk }}/newsboard">Newsboard</a></li>
+    <li>News</li>
+{% endblock %}
+
+{% block action_header %}
+{% endblock action_header %}
+
+{% block content %}
+    <h1>{{ news }}</h1>
+    <p>{{ news.content|linebreaks }}</p>
+{% endblock content %}

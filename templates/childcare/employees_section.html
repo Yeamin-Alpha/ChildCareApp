@@ -1,0 +1,20 @@
+{% extends 'childcare/childcare_base.html' %}
+{% block title %}{{ childcare }} employees{% endblock title %}
+
+{% block breadcrumb %}
+    <li><a href="/childcare/{{ childcare.pk }}">{{ childcare }}</a></li>
+    <li>Employees</li>
+{% endblock %}
+
+{% block action %}
+    <li><a href="/childcare/{{ childcare.pk }}/employees/add/"><span class="glyphicon glyphicon-plus"></span> Add employees</a></li>
+{% endblock %}
+
+{% block content %}
+    <h1>Employees</h1>
+    <ul>
+    {% for employee in childcare.employees.all %}
+        <li>{{ employee.first_name }} {{ employee.last_name }} ({{ employee }})</li>
+    {% endfor %}
+    </ul>
+{% endblock content %}

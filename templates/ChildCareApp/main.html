@@ -1,0 +1,18 @@
+{% extends 'ChildCareApp/base.html' %}
+
+{% block title %}Welcome{% endblock %}
+
+{% block sidebar-title %}ChildCareApp demo{% endblock %}
+
+{% block action_header %}
+{% endblock action_header %}
+
+{% block content %}
+	<h1>ChildCareApp demo</h1>
+	<h2>A management system for child care centers</h2>
+	{% if user.is_authenticated %}
+		<p>You are logged in. Your username is: <a href="/home/">{{ user }}</a>.</p>
+	{% else %}
+		<p>Welcome to ChildCareApp. Please <a href="/accounts/login/">log in</a>!</p>
+	{% endif %}
+{% endblock %}

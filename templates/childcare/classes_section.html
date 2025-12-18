@@ -1,0 +1,21 @@
+{% extends 'childcare/childcare_base.html' %}
+{% block title %}{{ childcare }} classrooms{% endblock title %}
+
+{% block breadcrumb %}
+    <li><a href="/childcare/{{ childcare.pk }}">{{ childcare }}</a></li>
+    <li>Classrooms</li>
+{% endblock %}
+
+{% block action %}
+    <li><a href="/childcare/{{ childcare.pk }}/classroom/create/"><span class="glyphicon glyphicon-plus"></span> Add a classroom</a></li>
+    <li><a href="/childcare/{{ childcare.pk }}/waiting-list/"><span class="glyphicon glyphicon-dashboard"></span> Waiting list</a></li>
+{% endblock %}
+
+{% block content %}
+    <h1>Classrooms</h1>
+    <ul>
+    {% for classroom in classroom_list %}
+        <li><a href="/childcare/{{ childcare.pk }}/classroom/{{ classroom.pk }}">{{ classroom }}</a></li>
+    {% endfor %}
+    </ul>
+{% endblock content %}

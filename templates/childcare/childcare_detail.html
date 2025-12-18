@@ -1,0 +1,34 @@
+{% extends 'childcare/childcare_base.html' %}
+
+{% block title %}{{ childcare.name }}{% endblock title %}
+
+{% block breadcrumb %}
+    <li>{{ childcare.name }}</li>
+{% endblock %}
+
+{% block action_header %}
+{% endblock action_header %}
+
+{% block content %}
+    <h1>{{ childcare.name }}</h1>
+    <p>Manager: {{ childcare.manager.first_name }} {{ childcare.manager.last_name }} ({{ childcare.manager }})</p>
+    <p>Address: {{ childcare.street_address }}, {{ childcare.city }}, {{ childcare.country }}</p>
+
+    {% if news_list %}
+        <p>Childcare news:</p>
+        <ul>
+        {% for news in news_list %}
+            <li><a href="news/{{ news.pk }}/">{{ news }}</a></li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if classroom_list %}
+        <p>Classrooms:</p>
+        <ul>
+        {% for classroom in classroom_list %}
+            <li><a href="classroom/{{ classroom.pk }}/">{{ classroom }}</a></li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock content %}
